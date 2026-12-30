@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Portfólio de desenvolvimento de Alexandre — C#, ASP.NET MVC, Delphi e web moderna. Projetos no GitHub: PetDev, DevBurguer, SupriMed e SVendas." />
+    <meta name="description" content="Portfólio de desenvolvimento de Alexandre — C#, ASP.NET MVC, Delphi e web moderna. Projetos: SHD Tactical Terminal, PetDev, DevBurguer, SupriMed e SVendas." />
     <link rel="icon" href="data:," />
     <title>Alexandre — Desenvolvedor</title>
     <style>
@@ -295,6 +295,12 @@
       .link-live:hover svg { transform: translate(2px, -2px); }
       .link-repo { border: 1px solid var(--line); color: var(--ink); }
       .link-repo:hover { border-color: var(--accent); color: var(--accent); }
+      .link-soon {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: .92rem;
+        border: 1px dashed var(--line); color: var(--ink-2); background: var(--bg-2);
+      }
+      .link-soon .soon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 
       /* stack */
       .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
@@ -478,8 +484,8 @@
 
         <div class="stats rise" style="--rd:520ms">
           <div class="stat">
-            <div class="num" data-count="4">4</div>
-            <div class="lbl">projetos públicos no GitHub</div>
+            <div class="num" data-count="5">5</div>
+            <div class="lbl">projetos no portfólio</div>
           </div>
           <div class="stat">
             <div class="num" data-count="2">2</div>
@@ -505,20 +511,63 @@
         </div>
         <div class="reveal">
           <p class="sec-sub">
-            Do sistema desktop de gestão ao site moderno em React — os quatro repositórios públicos
-            do meu GitHub, com código aberto para conferir.
+            Do sistema desktop de gestão ao terminal tático interativo — cinco projetos que mostram
+            o que construo para desktop e para a web.
           </p>
         </div>
 
         <div class="filters reveal">
           <div role="group" aria-label="Filtrar projetos por tipo" style="display:contents">
-            <button type="button" class="chip" aria-pressed="true" data-filter="todos">Todos<span class="count">4</span></button>
-            <button type="button" class="chip" aria-pressed="false" data-filter="web">Web<span class="count">2</span></button>
+            <button type="button" class="chip" aria-pressed="true" data-filter="todos">Todos<span class="count">5</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="web">Web<span class="count">3</span></button>
             <button type="button" class="chip" aria-pressed="false" data-filter="desktop">Desktop<span class="count">2</span></button>
           </div>
         </div>
 
         <div class="projects" id="projects">
+          <article class="card" data-kind="web">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-win">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">shd-tactical-terminal</span></div>
+                <div class="mock-body">
+                  <div class="mock-hero">
+                    <div class="mock-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" /></svg>
+                    </div>
+                    <div>
+                      <div class="mock-title">SHD Tactical Terminal</div>
+                      <div class="mock-tag">Terminal tático — The Division 2</div>
+                    </div>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-row"><span>Meta builds + loot da semana</span><b>Builds</b></div>
+                    <div class="mock-row"><span>Guias de raid · Calculadora de DPS</span><span class="price">PT / EN</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>SHD Tactical Terminal</h3>
+                <span class="badge">Em breve</span>
+                <span class="badge">Web</span>
+              </div>
+              <p class="desc">Site interativo do jogo The Division 2 em estética de terminal tático, feito para a comunidade brasileira: builds, loot e guias num lugar só, rápido no celular.</p>
+              <ul class="feats">
+                <li>Meta builds ligadas ao loot da semana, com onde farmar cada peça</li>
+                <li>Guias de raid com vídeos e busca de exóticos</li>
+                <li>Calculadora de DPS e loot semanal atualizado</li>
+                <li>Versão em português e inglês (PT/EN)</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              </div>
+              <div class="card-links">
+                <span class="link-soon"><span class="soon-dot" aria-hidden="true"></span>Em breve</span>
+              </div>
+            </div>
+          </article>
+
           <article class="card" data-kind="web">
             <div class="mock" aria-hidden="true">
               <div class="mock-win">
