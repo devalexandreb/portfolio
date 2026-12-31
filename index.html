@@ -66,8 +66,8 @@
       /* ---------- nav ---------- */
       .topnav {
         position: sticky; top: 0; z-index: 20;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(10px);
+        /* fundo sólido: o texto que passa por trás não vaza pelo topo */
+        background: var(--bg);
         border-bottom: 1px solid var(--line);
       }
       .nav-in {
@@ -99,8 +99,14 @@
         height: 2px; border-radius: 2px; background: var(--accent);
         transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
       }
-      .nav-links a:hover { color: var(--ink); background: var(--bg-2); }
-      .nav-links a:hover::after { transform: scaleX(1); }
+      /* hover só em aparelho com mouse: no toque ele fica "grudado" no item
+         clicado e parecia um segundo item ativo ao lado do scrollspy */
+      @media (hover: hover) and (pointer: fine) {
+        .nav-links a:hover { color: var(--ink); background: var(--bg-2); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-links a.active:hover { color: var(--accent); background: var(--accent-soft); }
+      }
+      .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       /* seção atual na rolagem (scrollspy) */
       .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
       .nav-links a.active::after { transform: scaleX(1); }
@@ -488,7 +494,7 @@
             <div class="lbl">projetos no portfólio</div>
           </div>
           <div class="stat">
-            <div class="num" data-count="2">2</div>
+            <div class="num" data-count="3">3</div>
             <div class="lbl">sites publicados e no ar</div>
           </div>
           <div class="stat">
@@ -528,7 +534,7 @@
           <article class="card" data-kind="web">
             <div class="mock" aria-hidden="true">
               <div class="mock-win">
-                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">shd-tactical-terminal</span></div>
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">shd-tactical-terminal.vercel.app</span></div>
                 <div class="mock-body">
                   <div class="mock-hero">
                     <div class="mock-icon">
@@ -549,7 +555,7 @@
             <div class="card-body">
               <div class="card-top">
                 <h3>SHD Tactical Terminal</h3>
-                <span class="badge">Em breve</span>
+                <span class="badge live">● Site no ar</span>
                 <span class="badge">Web</span>
               </div>
               <p class="desc">Site interativo do jogo The Division 2 em estética de terminal tático, feito para a comunidade brasileira: builds, loot e guias num lugar só, rápido no celular.</p>
@@ -563,7 +569,11 @@
                 <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
               </div>
               <div class="card-links">
-                <span class="link-soon"><span class="soon-dot" aria-hidden="true"></span>Em breve</span>
+                <a class="link-live" href="https://shd-tactical-terminal.vercel.app" target="_blank" rel="noopener" aria-label="Visitar site do SHD Tactical Terminal">
+                  Visitar site
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </a>
+                <a class="link-repo" href="https://github.com/devalexandreb/shd-tactical-terminal" target="_blank" rel="noopener" aria-label="Código do SHD Tactical Terminal no GitHub">Código no GitHub</a>
               </div>
             </div>
           </article>
