@@ -1,4 +1,3 @@
-
 :root{
   color-scheme:dark;
   --bg:#0c0d10; --bg2:#12141a; --card:#161922; --line:#262b38;
@@ -11,18 +10,66 @@ body{background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,sans-ser
 a{color:inherit;text-decoration:none}
 .mono{font-family:"JetBrains Mono",monospace}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:50;background:rgba(12,13,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:inline-flex;align-items:center;padding:8px 4px}
-.logo-svg{height:40px;width:auto;display:block}
+/* Só o menu flutua: os links ficam fixos no topo, sem logo e sem
+   fundo acompanhando a rolagem. O logo mora no topo da página e
+   some ao rolar; atrás dos links não há barra nem pílula — a
+   leitura sobre o conteúdo vem da sombra do texto. */
+.logo-static{position:absolute;top:20px;left:max(20px,calc(50% - 540px));z-index:40;display:inline-flex;align-items:center;padding:6px 4px;border-radius:10px;transition:transform .25s ease,filter .25s ease}
+@media(hover:hover){.logo-static:hover{transform:translateY(-1px) scale(1.04);filter:drop-shadow(0 0 10px rgba(255,122,26,.55))}}
+.logo-svg{height:36px;width:auto;display:block}
 .logo-svg .lg-accent{fill:var(--acc)}
-.nav-links{display:flex;gap:6px}
-.nav-links a{padding:10px 14px;border-radius:10px;color:var(--mut);font-size:.95rem;font-weight:600}
-.nav-links a:hover{color:var(--ink);background:var(--bg2)}
-.nav-cta{background:var(--acc);color:#16100a!important}
-.nav-cta:hover{background:var(--acc2)!important}
-@media(max-width:640px){.nav-links a{padding:10px 9px;font-size:.88rem}.nav-links a.hide-s{display:none}}
-.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+nav{position:fixed;top:18px;left:0;right:0;z-index:50;pointer-events:none}
+.nav-in{position:relative;display:flex;align-items:center;justify-content:flex-end;width:calc(100% - 32px);max-width:1088px;margin:0 auto}
+.nav-links{display:flex;gap:6px;align-items:center;pointer-events:auto}
+.nav-links a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;color:#c9cedb;font-size:.95rem;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9);transition:color .25s ease,background .25s ease,transform .25s ease}
+.nav-ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9));transition:color .25s ease,transform .25s ease}
+@media(hover:hover){.nav-links a:hover .nav-ico{color:var(--acc);transform:translateY(-1px)}}
+.nav-links a.active .nav-ico{color:var(--acc)}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+/* Hover só onde existe mouse: no toque, o :hover fica "grudado" no item
+   tocado e ele continua parecendo selecionado ao trocar de menu. */
+@media(hover:hover){
+  .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.09);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(-1px)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+}
+.nav-links a:active{background:rgba(255,122,26,.18)}
+.nav-links a.active{color:var(--acc2);background:rgba(255,122,26,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a:focus-visible,.logo-static:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* Botão do menu: só aparece no celular, onde os links viram um painel
+   limpo em vez de ficarem espremidos na tela. */
+.menu-btn{display:none}
+@media(max-width:760px){
+  /* No celular também é só o menu que flutua: o botão fica solto no
+     canto, sem barra e sem fundo atrás; o logo fica no topo da
+     página e some ao rolar. Aberto, o painel flutua abaixo do botão. */
+  .logo-static{top:16px;left:18px}
+  .logo-svg{height:30px}
+  nav{top:10px}
+  .nav-in{width:100%;max-width:none;margin:0;padding:0 10px}
+  .menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;flex:none;border:0;border-radius:999px;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+  .menu-btn span{display:block;width:22px;height:2px;border-radius:2px;background:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9);transition:transform .25s ease,opacity .2s ease}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;padding:8px;background:#14161d;border:1px solid rgba(255,255,255,.09);border-radius:22px;box-shadow:0 24px 48px rgba(0,0,0,.55)}
+  .nav-links.open{display:flex;animation:menu-in .22s ease}
+  @keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .nav-links a{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 16px;font-size:1rem;border-radius:12px;color:var(--mut);text-shadow:none}
+  .nav-ico{filter:none}
+  .nav-ico{width:20px;height:20px}
+  .nav-links a::after{display:none}
+  .nav-links a.active{background:rgba(255,122,26,.12)}
+  .nav-links a.active::after{display:block;position:static;margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:none}
+}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  nav,.logo-static,.nav-links,.nav-links a,.nav-links a::after,.nav-ico,.menu-btn span{transition:none;animation:none}
+  .nav-links a:hover,.logo-static:hover{transform:none}
+}
+.hero{position:relative;overflow:hidden;padding:128px 0 56px}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(560px 320px at 85% -10%,rgba(255,122,26,.20),transparent 65%),
   radial-gradient(480px 300px at -10% 110%,rgba(255,122,26,.10),transparent 65%)}
@@ -46,14 +93,14 @@ h1 .dot{color:var(--acc)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .stat b{display:block;font-size:1.9rem;letter-spacing:-.02em}
 .stat span{color:var(--mut);font-size:.88rem}
-@media(max-width:820px){.hero-in{grid-template-columns:1fr}.hero-photo{order:-1}.hero-photo img{width:180px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.hero{padding-top:100px}.hero-in{grid-template-columns:1fr}.hero-photo{order:-1}.hero-photo img{width:180px}.stats{grid-template-columns:repeat(2,1fr)}}
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0}
 .marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
 .marquee-track span{font-family:"JetBrains Mono",monospace;font-size:.92rem;color:var(--mut);padding:0 18px;white-space:nowrap}
 .marquee-track span::after{content:"◆";color:var(--acc);margin-left:36px;font-size:.7rem}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
-section{padding:72px 0 8px}
+section{padding:72px 0 8px;scroll-margin-top:92px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
 .sec-head h2{font-size:clamp(1.8rem,4.5vw,2.5rem);letter-spacing:-.025em;font-weight:800}
 .sec-head h2 span{color:var(--acc)}
@@ -88,9 +135,13 @@ section{padding:72px 0 8px}
 .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:920px){.stack-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.stack-grid{grid-template-columns:1fr}}
-.stack-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.stack-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.stack-col:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.55);box-shadow:0 16px 36px rgba(0,0,0,.4),0 0 0 1px rgba(255,122,26,.12)}
 .stack-col h3{font-size:1rem;margin-bottom:14px;color:var(--acc2)}
 .stack-col ul{list-style:none;display:grid;gap:9px;color:var(--mut);font-size:.95rem}
+.stack-col li{transition:color .2s ease,transform .2s ease}
+.stack-col li:hover{color:var(--ink);transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.stack-col,.stack-col li{transition:none}.stack-col:hover,.stack-col li:hover{transform:none}}
 .timeline{display:grid;max-width:820px}
 .tl{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .tl:last-child{border-bottom:0}
@@ -99,26 +150,26 @@ section{padding:72px 0 8px}
 .tl .where{color:var(--acc2);font-weight:600;font-size:.92rem}
 .tl p{color:var(--mut);font-size:.94rem;margin-top:4px}
 @media(max-width:560px){.tl{grid-template-columns:1fr;gap:4px}}
-.contact{margin:72px 0 0;background:linear-gradient(135deg,#1a1208,#12141a 60%);border:1px solid var(--line);border-radius:24px;padding:48px 36px;text-align:center}
-.contact h2{font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:-.02em}
-.contact p{color:var(--mut);max-width:32rem;margin:14px auto 26px}
+.contact{margin:72px 0 0;background:linear-gradient(135deg,#1a1208,#12141a 60%);border:1px solid var(--line);border-radius:24px;padding:48px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start;scroll-margin-top:100px}
+.contact h2{font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.contact-text p{color:var(--mut);margin:16px 0 26px;max-width:26rem}
+.contact-form{display:grid;gap:16px;position:relative}
+.field{display:grid;gap:7px}
+.field label{font-weight:700;font-size:.92rem}
+.field input,.field textarea{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;width:100%;transition:border-color .2s ease,box-shadow .2s ease}
+.field textarea{resize:vertical;min-height:120px}
+.field input::placeholder,.field textarea::placeholder{color:#6b7284}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#e05a4e}
+.field-error{color:#ff9a8a;font-size:.87rem}
+.honeypot{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+.btn.send{font:inherit;cursor:pointer;justify-content:center;width:100%}
+.btn.send:disabled{opacity:.65;cursor:wait}
+.form-note{font-size:.94rem;font-weight:600}
+.form-note.ok{color:#3ddc84}
+.form-note.err{color:#ff9a8a}
+@media(max-width:820px){.contact{grid-template-columns:1fr;padding:34px 22px;gap:30px}}
 footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--mut);font-size:.9rem}
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--acc2);font-weight:600;padding:8px 2px;display:inline-block}
 .loading{padding:80px 20px;text-align:center;color:var(--mut)}
-
-/* Formulário de contato (Formspree, sem expor e-mail) */
-.contact p a{color:var(--acc2);font-weight:600}
-.contact-form{max-width:520px;margin:0 auto;text-align:left;display:grid;gap:16px}
-.field{display:grid;gap:7px}
-.field label{font-weight:700;font-size:.92rem}
-.field input,.field textarea{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:48px;width:100%}
-.field textarea{min-height:130px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
-.field-error{color:#ff8a8a;font-size:.88rem}
-.honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.btn-send{justify-content:center;cursor:pointer;font:inherit}
-.btn-send:disabled{opacity:.65;cursor:wait}
-.form-note{font-weight:700;text-align:center}
-.form-note.ok{color:#3ddc84}
-.form-note.err{color:#ff8a8a}

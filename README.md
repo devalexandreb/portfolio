@@ -1,6 +1,6 @@
 # Portfólio — Alexandre
 
-Portfólio pessoal de Alexandre, desenvolvedor de software em Ribeirão Preto – SP, refeito em **React + TypeScript + Vite** com visual escuro e laranja e o logo **AB** laranja no topo.
+Portfólio pessoal de Alexandre, desenvolvedor de software em Ribeirão Preto – SP, refeito em **React + TypeScript + Vite** com visual escuro e laranja, o logo **AB** laranja no topo da página e só o menu flutuando (com ícones e item ativo) ao rolar — no celular, menu limpo em painel.
 
 **Site no ar:** https://alexandre-portfolio-five.vercel.app
 
@@ -31,7 +31,7 @@ npm run preview
 
 ## O que tem no site
 
-- Logo AB laranja no topo, foto, apresentação e números do portfólio.
+- Logo AB laranja no topo da página, menu flutuante com ícones (Home, Projetos, Stack, Formação e Contato), foto, apresentação e números do portfólio.
 - Faixa rolante com as tecnologias da stack.
 - **6 projetos** com filtro Todos / Web / Desktop — 4 sites publicados e no ar:
   - [SHD Tactical Terminal](https://shd-tactical-terminal.vercel.app) — site interativo de The Division 2 (PT/EN)
